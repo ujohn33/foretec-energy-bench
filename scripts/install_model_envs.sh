@@ -30,6 +30,9 @@ declare -A PKGS=(
   [timeh2o]="h2ofm==0.43.1"
   # ci-proto (Continuous Intelligence): ci-proto licence (Apache-2.0 based; public attribution + one-time notification)
   [ciproto]="continuousintelligence==0.1.1"
+  # ChakraTS-OS-10M (YHat Labs): package Apache-2.0; weights non-commercial licence, accepted once with a
+  # yhatlabs.com account (YHAT_MODELS_TOKEN in /root/.env); weights pinned in models/_shared/fl_chakrats.py
+  [yhatmodels]="yhatmodels==0.1.1"
   # Simons (Abel AI Lab): code Apache-2.0, weights OpenMDW-1.1; package 0.1.3 or later
   [simons]="simons-forecasting>=0.1.3"
   # classical statistical models through sktime's StatsForecast wrappers (statsforecast needs pandas 2,

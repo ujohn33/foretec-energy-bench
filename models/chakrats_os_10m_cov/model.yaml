@@ -1,0 +1,9 @@
+name: chakrats_os_10m_cov
+author: YHat Labs
+description: "ChakraTS-OS-10M zero-shot with known-future covariates, which it reads natively: NWP ensemble means/spreads, ENTSO-E load forecast where the target gets it, fuel cost and the zone's calendar, over the history and the delivery day."
+family: chakrats
+inputs: [history, nwp, load_forecast, fuel, calendar]
+runner: subprocess
+env: yhatmodels
+script: forecaster.py
+live: false   # until its backtest has run
