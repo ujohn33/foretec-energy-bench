@@ -11,6 +11,13 @@ fl_cov.calendar) as known covariates over the history and the delivery day. With
 set (NWP ensemble means/spreads, ENTSO-E load forecast where the target gets it, fuel; fl_cov.compact_features) joins
 them, read the same way.
 
+CPU time: the preset's context window is capped at MAX_CONTEXT steps (8192; CHAKRATS_MAX_CONTEXT overrides, 0 keeps the
+package's 32768). A finer patch size reads the history only while it fits the window scaled to that size, so with 28
+days of quarter-hours the cap keeps patch sizes 16 and 8 and drops 4 and 2, whose long token sequences were most of the
+run time on CPU. Measured on a 4-thread CPU over a 24-series day: 6-8 times faster (history only and with
+covariates); on 30 German days (load, solar, wind, price, 28-day history) the mean rel_mae against naive_weekly moved
+from 0.975 to 0.976.
+
 Licence: code Apache-2.0; weights under the ChakraTS non-commercial licence (free for research, evaluation and
 benchmarks). The licence is accepted once with a yhatlabs.com account at
 https://yhatlabs.com/models/license?license=chakra-nc-1.0&model=ChakraTS-OS-10M; the token that page shows goes in
@@ -27,6 +34,7 @@ from fl_cov import calendar, future_index, load_covariates, nonneg, series_frame
 from fl_io import read_request, write_output
 
 REPO, REVISION = "yhatlabs/ChakraTS-OS-10M", "a3e12f05a8fbe937421dcd3979d1a0fc07d198b2"
+MAX_CONTEXT = int(os.environ.get("CHAKRATS_MAX_CONTEXT", "8192"))
 
 
 def run(covariates: bool = False) -> None:
@@ -34,6 +42,8 @@ def run(covariates: bool = False) -> None:
     from yhatmodels import ChakraTS
     req, series = read_request()
     model = ChakraTS.from_pretrained(REPO, revision=REVISION, device="cpu")
+    if MAX_CONTEXT:
+        model.presets = {name: dict(settings, max_context=MAX_CONTEXT) for name, settings in model.presets.items()}
     inp = pd.read_parquet(req["input"])
     cov = load_covariates(req) if covariates else None
     levels = list(req["quantiles"])
