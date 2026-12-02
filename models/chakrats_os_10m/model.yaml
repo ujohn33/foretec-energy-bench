@@ -1,0 +1,9 @@
+name: chakrats_os_10m
+author: YHat Labs
+description: "ChakraTS-OS-10M (yhatlabs/ChakraTS-OS-10M, November 2026, 10.6M parameters, non-commercial weights): a decoder-only transformer that reads a series together with its covariates, zero-shot on the target's own history with the zone's calendar as known covariates, 9 quantiles from its native grid."
+family: chakrats
+inputs: [history, calendar]
+runner: subprocess
+env: yhatmodels
+script: forecaster.py
+live: false   # until its backtest has run
