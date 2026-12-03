@@ -1,0 +1,9 @@
+name: tafsut_cov
+author: Tafsut-FM
+description: "Tafsut-FEV refined by the 50M Tafsut-Adapter (MIT) with known-future covariates: NWP ensemble means/spreads, ENTSO-E load forecast where the target gets it, fuel (the first 12 of the compact set, own zone first) and the calendar, over the history and the delivery day."
+family: tafsut
+inputs: [history, nwp, load_forecast, fuel, calendar]
+runner: subprocess
+env: tafsut
+script: forecaster.py
+live: false   # until its backtest has run

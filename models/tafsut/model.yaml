@@ -1,0 +1,9 @@
+name: tafsut
+author: Tafsut-FM
+description: "Tafsut-FEV (Tafsut-FM/tafsut-fev, November 2026, 103M parameters, MIT): a patch transformer pretrained on synthetic series and adapted on real ones, zero-shot on the target's own history, 9 quantiles from its native grid."
+family: tafsut
+inputs: [history]
+runner: subprocess
+env: tafsut
+script: forecaster.py
+live: false   # until its backtest has run
