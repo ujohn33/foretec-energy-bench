@@ -6,4 +6,3 @@ inputs: [history, calendar]
 runner: subprocess
 env: yhatmodels
 script: forecaster.py
-live: false   # until its backtest has run
