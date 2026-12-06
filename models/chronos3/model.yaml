@@ -1,0 +1,9 @@
+name: chronos3
+author: Amazon
+description: "Amazon Chronos-3 small (amazon/chronos-3-small, December 2026, 156M parameters, Apache-2.0), zero-shot on the target's own history, 9 of its 103 native quantiles."
+family: chronos
+inputs: [history]
+runner: subprocess
+env: chronos3
+script: forecaster.py
+live: false   # until its backtest has run

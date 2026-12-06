@@ -10,6 +10,8 @@ mkdir -p "$E/_logs"
 CPU=(--index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match)
 declare -A PKGS=(
   [chronos]="chronos-forecasting>=2.0"
+  # Chronos-3 (Amazon, Apache-2.0) in its own env, so chronos2 keeps the package it was backtested with
+  [chronos3]="chronos-forecasting==3.0.0"
   [timesfm]="timesfm[torch,xreg] @ git+https://github.com/google-research/timesfm.git"
   [moirai]="uni2ts @ git+https://github.com/SalesforceAIResearch/uni2ts.git"
   [tirex]="tirex-ts"

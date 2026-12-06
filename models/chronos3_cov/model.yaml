@@ -1,0 +1,9 @@
+name: chronos3_cov
+author: Amazon
+description: "Chronos-3 small zero-shot with known-future covariates (NWP ensemble means/spreads, ENTSO-E load forecast where the target gets it, fuel cost: the compact set, as chronos2_cov) over the history and the delivery day, read in context by its group attention."
+family: chronos
+inputs: [history, nwp, load_forecast, fuel]
+runner: subprocess
+env: chronos3
+script: forecaster.py
+live: false   # until its backtest has run
