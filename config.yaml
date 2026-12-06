@@ -65,6 +65,11 @@ exclusive_series: [NL_wind, NL_solar, NL_load, DK1_wind, DK2_wind, DK1_solar, DK
 # ENTSO-E's DK load (A65) has had hours missing since 10 Oct 2026 that are never published later: from after_days
 # after delivery such a day is frozen with the hours it has (at least min_coverage) and scored on those hours only
 partial_actuals: {series: [DK1_load, DK2_load], min_coverage: 0.5, after_days: 3}
+# backtest forecasts whose stored actuals are a different quantity from the history a backfill run now gets: kept and
+# shown, never scored. NL load's backtest actuals are ENTSO-E's net load; a backfill run after the switch reads NED's
+# gross load (~2 GW higher at midday), so entries backtested before and after 12 Oct 2026 would not be comparable.
+void_backtest:
+  - {series: [NL_load], through: 2026-10-11, reason: "backtest actuals are ENTSO-E's net NL load; entries backtested after the switch to NED's gross load saw the other quantity"}
 # live forecasts made from a different quantity than the one now scored: kept and shown, never scored
 void_live:
   - {series: [NL_wind, NL_solar], through: 2026-10-10, reason: "made from ENTSO-E's NL history before the switch to NED's national estimate"}

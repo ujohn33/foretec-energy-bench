@@ -979,3 +979,13 @@ def test_partial_actuals_dk_load(cfg):
     assert required_coverage(issue, "load", cfg, "2026-11-16 00:30", "DK1") == 0.5
     assert required_coverage(issue, "load", cfg, "2026-11-16 00:30", "DK2") == MIN_COVERAGE
     assert required_coverage(issue, "load", cfg, "2026-11-16 00:30") == MIN_COVERAGE
+
+
+def test_void_backtest_separate(cfg):
+    """void_backtest voids backtest scoring only; void_live stays live-only."""
+    from foretec_live.score import voided
+    cfg["void_live"] = []
+    cfg["void_backtest"] = [{"series": ["NL_load"], "through": "2026-10-11", "reason": "b"}]
+    assert voided("2026-09-20", "NL", "load", cfg, "chronos3", "backtest") == "b"
+    assert not voided("2026-10-12", "NL", "load", cfg, "chronos3", "backtest")
+    assert not voided("2026-09-20", "NL", "load", cfg, "chronos3")
