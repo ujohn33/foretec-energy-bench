@@ -55,6 +55,7 @@ INPUTS = {"history": ('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
 # maker, released, parameters, licence, source: only what the model's card, paper or announcement states; a *_cov variant shares its base model's
 MODEL_FACTS = {"chronos2": ("Amazon", "Oct 2025", "120M", "Apache-2.0", "https://arxiv.org/abs/2510.15821"),
                "chronos3": ("Amazon", "Dec 2026", "156M", "Apache-2.0", "https://huggingface.co/amazon/chronos-3-small"),
+               "tafsut": ("Tafsut-FM", "Nov 2026", "103M", "MIT", "https://huggingface.co/Tafsut-FM/tafsut-fev"),
                "chronos_bolt": ("Amazon", None, "205M", None, None),
                "chakrats_os_10m": ("YHat Labs", "Nov 2026", "10.6M", "Chakra Non-Commercial 1.0", "https://huggingface.co/yhatlabs/ChakraTS-OS-10M"),
                "timesfm3": ("Google", "Aug 2026", None, "Non-commercial weights", "https://huggingface.co/google/timesfm-3.0-pytorch"),
@@ -75,7 +76,7 @@ MODEL_FACTS = {"chronos2": ("Amazon", "Oct 2025", "120M", "Apache-2.0", "https:/
                "timeh2o": ("H2O.ai", "Oct 2026", "108M", "Non-commercial", "https://huggingface.co/h2oai/timeh2o-v1"),
                "ttm_r2": ("IBM", "2024", None, "Apache-2.0", "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2")}
 # the names people search for; a *_cov variant is the same model with covariates
-MODEL_LABEL = {"chronos2": "Chronos-2", "chronos3": "Chronos-3", "chronos_bolt": "Chronos-Bolt", "chakrats_os_10m": "ChakraTS-OS-10M", "timesfm3": "TimesFM 3", "timesfm25": "TimesFM 2.5", "timestral": "Timestral",
+MODEL_LABEL = {"chronos2": "Chronos-2", "chronos3": "Chronos-3", "tafsut": "Tafsut", "chronos_bolt": "Chronos-Bolt", "chakrats_os_10m": "ChakraTS-OS-10M", "timesfm3": "TimesFM 3", "timesfm25": "TimesFM 2.5", "timestral": "Timestral",
                "t0_alpha": "t0-alpha", "t0_beta": "t0-beta", "t0_gamma": "t0-gamma", "tirex": "TiRex", "tirex2": "TiRex-2", "moirai2": "Moirai 2",
                "tabby": "Tabby", "tabby_pretrain": "Tabby (pretrained)", "toto": "Toto", "toto2": "Toto 2", "toto2_1b": "Toto 2 (1B)", "sundial": "Sundial",
                "timeh2o": "TimeH2O", "ttm_r2": "TinyTimeMixer", "autoarima": "AutoARIMA", "autoets": "AutoETS", "autotheta": "AutoTheta", "autoces": "AutoCES",
