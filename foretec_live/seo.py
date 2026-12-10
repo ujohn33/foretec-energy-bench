@@ -33,7 +33,7 @@ LICENSE = ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
 REPO = "https://github.com/ujohn33/foretec-energy-bench"
 HF_DATASET = "https://huggingface.co/datasets/ujohn33/foretec-energy-bench"
 DATASET_DOI = "10.57967/hf/11052"
-MIN_RACES = 24                       # as app.js: fewer races (or under half the most) is provisional
+MIN_RACES, MIN_SHARE = 12, 0.2       # as app.js: fewer races (or under a fifth of the most) is provisional
 PAGES = {
     "index.html": ("", "Leaderboard"),
     "explorer.html": ("explorer.html", "Forecast Explorer"),
@@ -132,7 +132,7 @@ def standings(s: pd.DataFrame, cfg, refs: set[str], phase: str = "live") -> pd.D
                 w = 0.5 if v[ms[a]] == v[ms[b]] else float(v[ms[a]] < v[ms[b]])
                 W[i, j] += w; W[j, i] += 1 - w; N[i, j] += 1; N[j, i] += 1
     elo = 1000 + 400 * np.log10(_bt(W, N)) if k >= 2 else np.full(k, 1000.0)
-    need = min(MIN_RACES, math.ceil(0.5 * max(races.values(), default=0)))
+    need = min(MIN_RACES, math.ceil(MIN_SHARE * max(races.values(), default=0)))
 
     base = s[s["model"] == cfg["baseline"]].set_index(["issue_date", "zone", "target"])
     rows = []
@@ -385,6 +385,19 @@ def _trend(days: list[str], me: pd.Series, field: pd.Series) -> str:
             f'<text class="t" x="{L}" y="{H - 5}">{_when(days[0])}</text><text class="t" x="{W - R}" y="{H - 5}" text-anchor="end">{_when(days[-1])}</text>{hit}</svg>')
 
 
+def _rel_on(s: pd.DataFrame, races: pd.DataFrame, baseline: str) -> dict[str, float]:
+    """Rel. MAE of every model on the given races only (issue day x zone of one target): pooled per zone against
+    the baseline on the same days, then the mean over zones, as standings() does."""
+    s = s.merge(races, on=["issue_date", "zone"])
+    b = s[s["model"] == baseline].set_index(["issue_date", "zone"])["mae"].rename("mae_b")
+    s = s.join(b, on=["issue_date", "zone"]).dropna(subset=["mae", "mae_b"])
+    n = s["n"].fillna(96) if "n" in s else 96
+    s = s.assign(ae=n * s["mae"], bae=n * s["mae_b"])
+    per = s.groupby(["model", "zone"])[["ae", "bae"]].sum()
+    rel = (per["ae"] / per["bae"]).replace([np.inf], np.nan).dropna()
+    return rel.groupby(level="model").mean().to_dict()
+
+
 def _strip(values: list[float], mine: float, name: str) -> str:
     """Where the model sits in the field for one target: every ranked model a dot, this one marked."""
     W, H, CAP = 420, 34, 1.25
@@ -465,7 +478,7 @@ def _model_body(i: dict, r, st: pd.DataFrame, targets: dict, per: pd.DataFrame, 
 <div class="mp-big">{big}</div>
 <section><h2>Error over time</h2>{trend}<p class="mp-key">Seven-day running error against repeating last week, where 1 is no better than that.</p></section>
 <section><h2>In the field</h2><div class="mp-strips">{strips}</div>
-<p class="mp-key">Each dot is a ranked model; further left is better. The line marks repeating last week.</p></section>
+<p class="mp-key">Each dot is a ranked model, scored on the same days as this one; further left is better. The line marks repeating last week.</p></section>
 {zone_rank}
 {inputs}
 </div>
@@ -526,8 +539,11 @@ def write_models(site: Path, s: pd.DataFrame, cfg, models: list[dict], unranked:
             row = x[x["model"] == m] if not x.empty else x
             if len(row) and pd.notna(row.iloc[0]["rel_mae"]):
                 y = row.iloc[0]
-                targets[t] = {"rank": y["rank"] if pd.notna(y["rank"]) else None, "rel_mae": y["rel_mae"],
-                              "field": x.loc[x["rank"].notna(), "rel_mae"].dropna().tolist()}
+                # the field on this model's own races, so a model that joined late is not set against other weeks
+                mine = live[(live["model"] == m) & (live["target"] == t)][["issue_date", "zone"]].drop_duplicates()
+                on = _rel_on(live[live["target"] == t], mine, cfg["baseline"])
+                targets[t] = {"rank": y["rank"] if pd.notna(y["rank"]) else None, "rel_mae": on.get(m, y["rel_mae"]),
+                              "field": [on[k] for k in x.loc[x["rank"].notna(), "model"] if k in on]}
         trend = _trend(day_list, running[m], median) if running[m].notna().sum() >= 2 else ""
         body, desc = _model_body({**i, "kin": family[i["family"]] if i["family"] not in ("baseline", "nwp") else []}, r, st, targets, per, trend or "", cfg, field,
                                  int(daily[m].notna().sum()))
