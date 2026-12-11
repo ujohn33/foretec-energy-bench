@@ -97,10 +97,10 @@ header.top{border-bottom:1px solid var(--rule); background:var(--ground); positi
   letter-spacing:-.032em; line-height:1; color:var(--blue-ink); text-decoration:none; white-space:nowrap}
 /* lockup: EnergyBench in the Foretec wordmark's face, with "by Foretec" under it in the wordmark's weight */
 .lockup{display:flex; flex-direction:column; text-decoration:none; line-height:1}
-/* the wordmark is the address: energybench in ink, .live in the on-air red (as in the launch video) */
+/* the wordmark is the address: energybench in ink, .live in the brand's blue-grey */
 .lockup .product{font-size:1.75rem; font-weight:900; letter-spacing:-.035em; color:var(--ink); padding-right:.06em}
-.lockup .product em{font-style:inherit; color:var(--onair)}
-.lockup:hover .product{color:var(--blue-ink)}
+.lockup .product em{font-style:inherit; color:var(--blue-ink)}
+.lockup:hover .product{opacity:.8}
 /* broadcast "on air" bug next to the product name */
 .onair{align-self:center; margin-top:2px; display:inline-flex; align-items:center; gap:6px; color:var(--onair);
   font-family:var(--sans,system-ui); font-size:.8rem; font-weight:600; line-height:1; white-space:nowrap; flex:none}
