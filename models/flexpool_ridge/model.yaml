@@ -1,0 +1,10 @@
+name: flexpool_ridge
+author: flexpool
+description: A four-feature ridge regression on 28 days of prices with conformal quantiles; one small binary, no training data, no covariates.
+inputs: [history]
+runner: subprocess
+env: flexpool           # pandas, pyarrow and the flexpool binary
+script: forecaster.py
+family: flexpool
+targets: [price]
+timeout: 120

@@ -39,11 +39,13 @@ declare -A PKGS=(
   [tafsut]="tafsut==0.2.0"
   # Simons (Abel AI Lab): code Apache-2.0, weights OpenMDW-1.1; package 0.1.3 or later
   [simons]="simons-forecasting>=0.1.3"
+  # flexpool ridge: one Rust binary, MIT OR Apache-2.0, pinned by SHA-256 in models/flexpool_ridge/install.sh
+  [flexpool]=""
   # classical statistical models through sktime's StatsForecast wrappers (statsforecast needs pandas 2,
   # the main venv has pandas 3); same sktime version as the main venv
   [stats]="sktime==1.2.0|statsforecast>=2.1.1|pyyaml|joblib"
 )
-NO_TORCH=" stats "
+NO_TORCH=" stats flexpool "
 families=("$@"); [ ${#families[@]} -eq 0 ] && families=("${!PKGS[@]}")
 for f in "${families[@]}"; do
   (
@@ -54,6 +56,7 @@ for f in "${families[@]}"; do
     else
       VIRTUAL_ENV="$E/$f" uv pip install -q "${CPU[@]}" torch pandas pyarrow "numpy<2.3" "${extra[@]}"
     fi
+    if [ "$f" = flexpool ]; then bash "$(dirname "$0")/../models/flexpool_ridge/install.sh" "$E/$f/bin"; fi
   ) > "$E/_logs/$f.log" 2>&1 &
 done
 wait
