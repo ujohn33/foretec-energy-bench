@@ -97,13 +97,12 @@ header.top{border-bottom:1px solid var(--rule); background:var(--ground); positi
   letter-spacing:-.032em; line-height:1; color:var(--blue-ink); text-decoration:none; white-space:nowrap}
 /* lockup: EnergyBench in the Foretec wordmark's face, with "by Foretec" under it in the wordmark's weight */
 .lockup{display:flex; flex-direction:column; text-decoration:none; line-height:1}
-.lockup .product{font-size:1.85rem}
-.lockup .by{margin-top:4px; padding-left:.12em; font-family:Inter,system-ui,sans-serif; font-style:italic; font-weight:500; font-size:.78rem;
-  letter-spacing:-.01em; color:var(--ink2)}
-.lockup .by b{font-weight:900; letter-spacing:-.032em; color:var(--ink)}
-.lockup:hover .product{color:var(--ink)}
+/* the wordmark is the address: energybench in ink, .live in the on-air red (as in the launch video) */
+.lockup .product{font-size:1.75rem; font-weight:900; letter-spacing:-.035em; color:var(--ink); padding-right:.06em}
+.lockup .product em{font-style:inherit; color:var(--onair)}
+.lockup:hover .product{color:var(--blue-ink)}
 /* broadcast "on air" bug next to the product name */
-.onair{align-self:flex-start; margin-top:7px; display:inline-flex; align-items:center; gap:6px; color:var(--onair);
+.onair{align-self:center; margin-top:2px; display:inline-flex; align-items:center; gap:6px; color:var(--onair);
   font-family:var(--sans,system-ui); font-size:.8rem; font-weight:600; line-height:1; white-space:nowrap; flex:none}
 .onair i{width:7px; height:7px; border-radius:50%; background:var(--onair); animation:onair 2.6s ease-in-out infinite}
 @keyframes onair{0%,100%{opacity:1} 50%{opacity:.45}}
@@ -379,9 +378,8 @@ section.first{border-top:0; padding-top:48px}
   /* phones: logo on the first row, the page links on a second row */
   .top-in{height:auto; flex-wrap:wrap; row-gap:8px; padding-top:12px; padding-bottom:10px}
   .top-in{row-gap:10px; padding-top:14px; padding-bottom:8px}
-  .lockup .product{font-size:1.6rem}
-  .lockup .by{font-size:.7rem}
-  .onair{font-size:.72rem; gap:5px; margin-top:5px}
+  .lockup .product{font-size:1.45rem}
+  .onair{font-size:.72rem; gap:5px}
   /* the page links wrap onto a second line rather than scroll out of sight */
   .top-nav{width:100%; gap:6px 18px; flex-wrap:wrap; align-content:flex-start; padding-bottom:4px}
   .top-nav a{font-size:.8rem; white-space:nowrap; flex:none}
@@ -724,7 +722,7 @@ body.card-mode > *:not(#share-card){display:none !important}
 #share-card{width:1200px; height:627px; box-sizing:border-box; padding:40px 56px 34px; background:#F3F8FA; color:#0B1F3A; overflow:hidden; font-family:var(--sans)}
 .sc{display:flex; flex-direction:column; height:100%}
 .sc-head{display:flex; justify-content:space-between; align-items:center}
-.sc-head .lockup .product{font-size:2.3rem} .sc-head .lockup .by{font-size:.95rem}
+.sc-head .lockup .product{font-size:2.3rem}
 .sc-tag{display:inline-flex; align-items:center; gap:8px; font-size:1rem; color:#4E6578; font-weight:600}
 .sc-tag i{width:9px; height:9px; border-radius:50%; background:#D7263D}
 .sc-title{font-family:var(--brand); font-style:italic; font-weight:800; font-size:2.35rem; letter-spacing:-.03em; margin:16px 0 8px}
