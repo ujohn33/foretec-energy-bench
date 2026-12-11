@@ -80,7 +80,7 @@
     ens_hybrid: "Median of the five covariate foundation models and lgbm_prod.",
   };
   // names shown differently from the model's id (the id stays in the data, the files and links)
-  const DISPLAY = { tso_cutoff: "TSO_cutoff", tso_final: "TSO_final" };
+  const DISPLAY = { tso_cutoff: "TSO_cutoff", tso_final: "TSO_final", chronos3: "chronos3_small", chronos3_cov: "chronos3_small_cov" };
   const dn = (m) => DISPLAY[m] || m;
   const nm = (m) => esc(dn(m)) + (CAVEAT[m] ? `<sup class="caveat" data-tip="caveat:${esc(m)}" tabindex="0">*</sup>` : "")
     + (ENS.has(m) ? `<span class="ens-tag" data-tip="ens:${esc(m)}" tabindex="0">ens</span>` : "");
