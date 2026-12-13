@@ -650,7 +650,7 @@
     const scope = [S.target === "all" ? "All targets" : TARGET_LABEL[S.target] || S.target, S.zone === "all" ? "All zones" : zoneLabel(S.zone),
       S.phase === "backtest" ? "Backtest" : { d7: "Last 7 days", d30: "Last 30 days", all: "All live days" }[S.win]];
     el.innerHTML = `<div class="sc">
-      <div class="sc-head"><div class="lockup"><span class="product">EnergyBench</span></div>
+      <div class="sc-head"><div class="lockup"><svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><g transform="skewX(-12) translate(10 0)"><rect class="lead" x="4" y="9" width="38" height="8" rx="2"/><rect x="4" y="22" width="28" height="8" rx="2"/><rect x="4" y="35" width="18" height="8" rx="2"/></g></svg><span class="product">Energy<em>Bench</em></span></div>
         <span class="sc-tag"><i></i>Live day-ahead forecasting benchmark</span></div>
       <h1 class="sc-title">${head}</h1>
       <p class="sc-sub"><span class="sc-scope">${scope.map((x) => `<b>${esc(x)}</b>`).join("")}</span>Elo · locked before the 12:00 gate, scored against the grid operators</p>
@@ -790,7 +790,7 @@
     const sub = `<span class="sc-scope">${scope.map((x) => `<b>${esc(x)}</b>`).join("")}</span>locked before the 12:00 gate`
       + (m && k >= 0 ? ` · MAE ${fmt(sc[k].mae, 0)} ${esc(unit)}` : sc.length ? ` · best MAE ${fmt(sc[0].mae, 0)} ${esc(unit)}` : " · actuals not in yet");
     el.innerHTML = `<div class="sc">
-      <div class="sc-head"><div class="lockup"><span class="product">EnergyBench</span></div>
+      <div class="sc-head"><div class="lockup"><svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><g transform="skewX(-12) translate(10 0)"><rect class="lead" x="4" y="9" width="38" height="8" rx="2"/><rect x="4" y="22" width="28" height="8" rx="2"/><rect x="4" y="35" width="18" height="8" rx="2"/></g></svg><span class="product">Energy<em>Bench</em></span></div>
         <span class="sc-tag"><i></i>Live day-ahead forecasting benchmark</span></div>
       <h1 class="sc-title sc-title-x">${head}</h1><p class="sc-sub">${sub}</p>
       <div class="sc-chart"><canvas id="c-card"></canvas></div>
