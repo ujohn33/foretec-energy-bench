@@ -92,6 +92,7 @@ runner: subprocess
 env: my_env            # runs with /srv/foretec/envs/my_env/bin/python
 script: forecaster.py
 timeout: 1800          # seconds, optional
+secrets: [HF_TOKEN]    # optional: server keys the script needs (e.g. gated weights)
 ```
 
 The runner calls the script once per issue day with all series, so weights load once. Use `models/_shared/fl_io.py` (on the path automatically):
@@ -109,6 +110,7 @@ write_output(req, results)
 
 Add the env to `scripts/install_model_envs.sh`. The foundation models in this repo (Chronos-2, Chronos-Bolt, TimesFM 2.5 and 3, Moirai 2, TiRex, Toto, Sundial, TTM r2) all use this route.
 
+- **Environment:** the script sees the basics (`PATH`, `HOME`, locale, `HF_HOME`), never the server's API keys unless `secrets:` names them. Say in the PR why it needs each one.
 - **Dependencies:** a model whose soft dependencies or env are not installed is skipped and logged, not failed.
 - **Quantiles:** models that return quantiles (`predict_quantiles`, or the subprocess `quantiles` array) are also scored on pinball loss.
 - **Covariates:** add `inputs: [history, nwp, load_forecast, fuel, calendar]` to `model.yaml` and the request gets a `covariates` parquet frozen at the cut-off (see below and `models/_shared/fl_cov.py`).

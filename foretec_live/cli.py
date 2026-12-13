@@ -129,12 +129,12 @@ def _warm_long_history_models(cfg, models_dir):
     overnight, so the first run of the month does not spend its time before the gate training."""
     import subprocess
 
-    from .run import external_python
+    from .run import external_python, model_env
 
     for s in load_models(models_dir):
         if not s.raw.get("train_days"):
             continue
-        env = {**os.environ, "PYTHONPATH": str(Path(cfg["_root"]) / "models" / "_shared"), "FORETEC_HOME": str(cfg["_root"])}
+        env = model_env(s, cfg)
         script = s.folder / s.raw.get("script", "forecaster.py")
         r = subprocess.run([str(external_python(s, cfg)), str(script), "warm", str(s.folder), str(local_today(cfg))],
                            cwd=s.folder, env=env, capture_output=True, text=True, timeout=3600)

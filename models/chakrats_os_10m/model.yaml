@@ -6,3 +6,4 @@ inputs: [history, calendar]
 runner: subprocess
 env: yhatmodels
 script: forecaster.py
+secrets: [YHAT_MODELS_TOKEN]   # checked once, before the first download

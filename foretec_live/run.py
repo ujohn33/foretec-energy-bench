@@ -105,6 +105,28 @@ def external_python(spec, cfg) -> Path:
     return Path(os.path.abspath(envs / spec.raw["env"] / "bin" / "python"))
 
 
+# What a model in its own environment sees of the server's environment: the basics, the Hugging Face cache and our
+# own settings, never the API keys in /root/.env, unless its model.yaml names one under `secrets:` (TimeH2O's gated
+# weights need HF_TOKEN). Models on the benchmark's own environment (env: _self) are our code, read the data through
+# foretec_live and keep everything.
+MODEL_ENV = {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LANGUAGE", "TZ", "TMPDIR", "TERM", "PYTHONWARNINGS",
+             "HF_HOME", "HF_HUB_OFFLINE", "HF_HUB_DISABLE_TELEMETRY", "TRANSFORMERS_OFFLINE", "TORCH_HOME", "XDG_CACHE_HOME"}
+MODEL_ENV_PREFIXES = ("LC_", "FORETEC_", "CHAKRATS_", "YHATMODELS_")
+
+
+def model_env(spec, cfg) -> dict:
+    """The environment of a model's subprocess (see MODEL_ENV)."""
+    if spec.raw["env"] == "_self":
+        env = dict(os.environ)
+    else:
+        allowed = MODEL_ENV | set(spec.raw.get("secrets") or [])
+        env = {k: v for k, v in os.environ.items() if k in allowed or k.startswith(MODEL_ENV_PREFIXES)}
+    env.setdefault("HF_HOME", str(Path(cfg["_root"]).parent / ".hf-cache"))
+    env["PYTHONPATH"] = str(Path(cfg["_root"]) / "models" / "_shared")
+    env["FORETEC_HOME"] = str(cfg["_root"])
+    return env
+
+
 def _forecast_external(spec, items, fh_index: pd.DatetimeIndex, cfg, extra: dict | None = None) -> dict:
     """Run a subprocess model once for all its series. Returns {(zone, target): DataFrame | Exception}."""
     step = pd.Timedelta(FREQ)
@@ -122,10 +144,7 @@ def _forecast_external(spec, items, fh_index: pd.DatetimeIndex, cfg, extra: dict
         req = {"input": str(tmp / "input.parquet"), "output": str(tmp / "output.parquet"),
                "quantiles": cfg["quantiles"], "freq": FREQ, "horizon": horizon, **(extra or {})}
         (tmp / "request.json").write_text(json.dumps(req))
-        env = dict(os.environ)
-        env.setdefault("HF_HOME", str(Path(cfg["_root"]).parent / ".hf-cache"))
-        env["PYTHONPATH"] = str(Path(cfg["_root"]) / "models" / "_shared")
-        env["FORETEC_HOME"] = str(cfg["_root"])
+        env = model_env(spec, cfg)
         threads = str(cfg.get("_threads_per_model") or os.cpu_count() or 1)   # shared out when models run in parallel
         env["OMP_NUM_THREADS"] = env["MKL_NUM_THREADS"] = threads
         cmd = [str(external_python(spec, cfg)), str(spec.folder / spec.raw.get("script", "forecaster.py")), str(tmp / "request.json")]

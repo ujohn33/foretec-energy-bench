@@ -989,3 +989,18 @@ def test_void_backtest_separate(cfg):
     assert voided("2026-09-20", "NL", "load", cfg, "chronos3", "backtest") == "b"
     assert not voided("2026-10-12", "NL", "load", cfg, "chronos3", "backtest")
     assert not voided("2026-09-20", "NL", "load", cfg, "chronos3")
+
+
+def test_model_env_keeps_keys_from_external_models(cfg, monkeypatch):
+    """A model in its own env sees no API keys unless model.yaml names them; env: _self keeps everything."""
+    from types import SimpleNamespace
+    from foretec_live.run import model_env
+    monkeypatch.setenv("ENTSOE_TOKEN", "x")
+    monkeypatch.setenv("HF_TOKEN", "y")
+    monkeypatch.setenv("LC_ALL", "C.UTF-8")
+    ext = model_env(SimpleNamespace(raw={"env": "chronos3"}), cfg)
+    assert "ENTSOE_TOKEN" not in ext and "HF_TOKEN" not in ext and ext["LC_ALL"] == "C.UTF-8"
+    assert ext["PATH"] and ext["PYTHONPATH"].endswith("_shared") and ext["HF_HOME"]
+    gated = model_env(SimpleNamespace(raw={"env": "timeh2o", "secrets": ["HF_TOKEN"]}), cfg)
+    assert gated["HF_TOKEN"] == "y" and "ENTSOE_TOKEN" not in gated
+    assert model_env(SimpleNamespace(raw={"env": "_self"}), cfg)["ENTSOE_TOKEN"] == "x"

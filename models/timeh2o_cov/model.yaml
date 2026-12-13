@@ -6,3 +6,4 @@ inputs: [history, nwp, load_forecast, fuel]
 runner: subprocess
 env: timeh2o
 script: forecaster.py
+secrets: [HF_TOKEN]   # gated weights (h2oai/timeh2o-v1)
