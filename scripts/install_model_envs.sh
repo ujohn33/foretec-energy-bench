@@ -39,7 +39,7 @@ declare -A PKGS=(
   [tafsut]="tafsut==0.2.0"
   # Simons (Abel AI Lab): code Apache-2.0, weights OpenMDW-1.1; package 0.1.3 or later
   [simons]="simons-forecasting>=0.1.3"
-  # flexpool ridge: one Rust binary, MIT OR Apache-2.0, pinned by SHA-256 in models/flexpool_ridge/install.sh
+  # flexpool ridge: one Rust binary, MIT OR Apache-2.0, built with cargo from the commit pinned in models/flexpool_ridge/install.sh
   [flexpool]=""
   # classical statistical models through sktime's StatsForecast wrappers (statsforecast needs pandas 2,
   # the main venv has pandas 3); same sktime version as the main venv

@@ -8,3 +8,4 @@ script: forecaster.py
 family: flexpool
 targets: [price]
 timeout: 120
+live: false   # until its backtest has run

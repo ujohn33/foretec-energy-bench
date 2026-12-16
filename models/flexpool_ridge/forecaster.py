@@ -1,7 +1,7 @@
 """flexpool's `ridge` model: the price history in, nine deciles per quarter-hour out.
 
 Source: https://github.com/hupe1980/flexpool (crates/flexpool-forecast/src/ridge.rs). The binary is
-put beside the environment's python by install.sh, which checks its SHA-256. It makes no network request.
+put beside the environment's python by install.sh, which builds it from a pinned commit. It makes no network request.
 """
 import io
 import json
