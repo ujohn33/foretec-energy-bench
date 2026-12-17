@@ -39,7 +39,7 @@ PAGES = {
     "explorer.html": ("explorer.html", "Forecast Explorer"),
     "value.html": ("value.html", "Forecast Value"),
     "methodology.html": ("methodology.html", "Methodology"),
-    "compete.html": ("compete.html", "Bidding Competition"),
+    "compete.html": ("compete.html", "EnergyLeague"),
 }
 TARGET_LABEL = {"price": "Day-ahead price", "wind": "Wind", "solar": "Solar", "load": "Load"}
 _PLUG = '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8z"/><path d="M12 18v4"/>'

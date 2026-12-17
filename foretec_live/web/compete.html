@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bidding Competition · EnergyBench by Foretec</title>
-<meta name="description" content="A live bidding competition on real European power market data: commit day-ahead before the gate, revise in intraday, carry the imbalance, and be ranked on the money you would have made. Join the waiting list. The top-ranked participants of each round share a cash prize pool.">
+<title>EnergyLeague · live AI trading competition · by Foretec</title>
+<meta name="description" content="EnergyLeague, the sister project of EnergyBench: a live AI trading competition on European power markets. Bid day-ahead, trade intraday, carry the imbalance at real prices. Three prized monthly rounds, April to June 2027, €20k+ prize pool. Join the waiting list.">
 <meta name="theme-color" content="#E6F0F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1F3A" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://energybench.foretec.co/compete.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EnergyBench by Foretec">
-<meta property="og:title" content="Foretec bidding competition: forecast, bid, carry the imbalance">
-<meta property="og:description" content="Live editions on real European electricity market data, scored on the share of perfect-foresight revenue captured. Join the waiting list for edition one.">
+<meta property="og:title" content="EnergyLeague: a live AI trading competition on European power markets">
+<meta property="og:description" content="Three prized monthly rounds on live market data, April to June 2027. €20k+ prize pool. Join the waiting list for the February test.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
       <a href="./">Leaderboard</a>
       <a href="explorer.html">Forecast Explorer</a>
       <a href="value.html">Forecast Value</a>
-      <a href="compete.html" class="beta on" aria-current="page">Competition<span class="beta-tag">soon</span></a>
+      <a href="compete.html" class="beta on" aria-current="page">EnergyLeague<span class="beta-tag">soon</span></a>
     </nav>
   </div>
 </header>
@@ -41,11 +41,12 @@
 <main class="compete">
 <section class="first hero-join" id="join">
   <div class="wrap">
-    <h1>Forecast, bid, carry the imbalance.</h1>
-    <p class="lede">Commit positions on real European market data, settle at real prices, and be ranked on the money you would have made. The top-ranked participants of each round share a cash prize pool.</p>
+    <p class="league-lockup" aria-label="EnergyLeague"><svg viewBox="0 0 52 52" aria-hidden="true"><g transform="skewX(-12) translate(9 0)"><rect x="2" y="22" width="13" height="21" rx="2"/><rect class="win" x="17" y="9" width="13" height="34" rx="2"/><rect x="32" y="29" width="13" height="14" rx="2"/></g></svg><span>Energy<em>League</em></span></p>
+    <h1>A live AI trading competition on European power markets</h1>
+    <p class="lede">Bid day-ahead, trade intraday and carry the imbalance, settled at real market prices. Three prized monthly rounds from April to June 2027, with a €20k+ prize pool.</p>
     <div class="panel join">
       <h2>Join the waiting list</h2>
-      <p class="intro">Be first to hear when edition one opens. At most one email a month.</p>
+      <p class="intro">Get an invitation to the February test. At most one email a month.</p>
       <form id="waitlist-form" action="/api/waitlist" method="post" novalidate>
         <div class="jrow">
           <div class="field"><label for="w-email">Email</label>
@@ -64,11 +65,11 @@
           <textarea id="w-message" name="message" rows="3" maxlength="1000" placeholder="Anything you would like us to know: the market or asset you care about, how you would like to take part, a question"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="w-website">Leave this empty</label><input id="w-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="consent"><input id="w-consent" name="consent" type="checkbox" value="yes" required>
-          Email me about the competition. I can unsubscribe at any time.</label>
+          Email me about EnergyLeague. I can unsubscribe at any time.</label>
         <button type="submit" class="btn">Join the waiting list</button>
         <p class="status" id="w-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="sponsor-note">Sponsoring an edition? Partner tiers and what sponsors get are on <a href="https://foretec.be/#sponsor" rel="noopener">foretec.be</a>.</p>
+      <p class="sponsor-note">Sponsoring? Partner categories and bids are on <a href="https://foretec.be/#partners" rel="noopener">foretec.be</a>.</p>
       <p class="note">Stored on our own EU server, used only for this, deleted on request (<a href="mailto:evgeny@foretec.be">evgeny@foretec.be</a>).</p>
     </div>
   </div>
@@ -78,18 +79,18 @@
   <div class="wrap">
     <h2 class="how">How it works</h2>
     <ol class="ctl" aria-label="One delivery day in the competition">
-      <li><span class="ctl-dot"></span><b class="ctl-t">12:00 D−1</b><span class="ctl-h">Bid day-ahead</span><span class="ctl-s">quarter-hour positions, plus your forecast</span></li>
-      <li><span class="ctl-dot"></span><b class="ctl-t">H−1</b><span class="ctl-h">Revise intraday</span><span class="ctl-s">as the forecast sharpens</span></li>
-      <li><span class="ctl-dot"></span><b class="ctl-t">Delivery</b><span class="ctl-h">Carry the imbalance</span><span class="ctl-s">settled at real day-ahead, intraday and imbalance prices</span></li>
-      <li class="ctl-end"><span class="ctl-dot"></span><b class="ctl-t">T+2</b><span class="ctl-h">Score: % of perfect foresight</span><span class="ctl-s">revenue captured, on a public leaderboard; the top of each round share the prize pool</span></li>
+      <li><span class="ctl-dot"></span><b class="ctl-t">Day before</b><span class="ctl-h">Bid day-ahead</span><span class="ctl-s">a forecast and a bid, by API or AI agent</span></li>
+      <li><span class="ctl-dot"></span><b class="ctl-t">Until delivery</b><span class="ctl-h">Trade intraday</span><span class="ctl-s">as the forecast sharpens</span></li>
+      <li><span class="ctl-dot"></span><b class="ctl-t">Delivery</b><span class="ctl-h">Carry the imbalance</span><span class="ctl-s">whatever is left settles at the real imbalance price</span></li>
+      <li class="ctl-end"><span class="ctl-dot"></span><b class="ctl-t">Two days later</b><span class="ctl-h">Scored on the money made</span><span class="ctl-s">on a public leaderboard; the top of each monthly round share the prize pool</span></li>
     </ol>
-    <ul class="chips" aria-label="Edition one">
-      <li><b>Real</b> market prices</li>
-      <li>Market and assets <b>set by the sponsor</b></li>
-      <li><b>Cash prize pool</b> each round</li>
+    <ul class="chips" aria-label="Season 2027">
+      <li><b>February</b>: invite-only test</li>
+      <li><b>April–June</b>: three prized rounds</li>
+      <li><b>€20k+</b> prize pool</li>
       <li><b>Pseudonymous</b>, you keep your code</li>
     </ul>
-    <p class="more-link"><a href="https://foretec.be/#/mechanics" rel="noopener">Full mechanics on foretec.be →</a></p>
+    <p class="more-link"><a href="https://foretec.be/" rel="noopener">Season and partners on foretec.be →</a></p>
   </div>
 </section>
 </main>
@@ -97,8 +98,8 @@
 <footer>
   <div class="wrap foot">
     <div class="foot-row">
-      <a href="https://foretec.be/" class="foot-mark"><span>EnergyBench</span> by <b>Foretec</b></a>
-      <span class="foot-nav"><a href="./">Leaderboard</a><a href="explorer.html">Forecast Explorer</a><a href="value.html">Forecast Value</a><a href="compete.html">Competition</a><a href="methodology.html">Methodology</a></span>
+      <a href="https://foretec.be/" class="foot-mark"><span>EnergyBench</span> &amp; <span class="fl">EnergyLeague</span> by <b>Foretec</b></a>
+      <span class="foot-nav"><a href="./">Leaderboard</a><a href="explorer.html">Forecast Explorer</a><a href="value.html">Forecast Value</a><a href="compete.html">EnergyLeague</a><a href="methodology.html">Methodology</a></span>
     </div>
     <div class="foot-row foot-small">
       <span class="foot-meta">Brussels · <a href="mailto:evgeny@foretec.be">evgeny@foretec.be</a> · Data and scores: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span>
