@@ -55,9 +55,15 @@ def main(argv: list[str]) -> int:
         return 0
     if not new and not failed and not monday and "--test" not in argv and "--dry" not in argv:
         return 0
-    roles = collections.Counter(r["role"] for r in rows)
-    subject = f"Competition waiting list: {len(new)} new, {len(rows)} in total" + (f", {failed} FAILED" if failed else "")
-    lines = [f"{len(new)} new sign-up{'s' if len(new) != 1 else ''} since the last report, {len(rows)} in total.", ""]
+    people = {r["email"]: r for r in rows}   # an address may come back with a message (a partner bid): count it once
+    roles = collections.Counter(r["role"] for r in people.values())
+    bids = [r for r in new if r.get("message", "").startswith("Bid: ")]
+    subject = f"Competition waiting list: {len(new)} new, {len(people)} in total" + (f", {failed} FAILED" if failed else "")
+    if bids:   # foretec.be's partner form: lead with it
+        b = bids[0]
+        subject = (f"Partner bid: {b['message'].splitlines()[0][5:]}, {b.get('org') or b['email']}"
+                   + (f" (+{len(new) - 1} more)" if len(new) > 1 else ""))
+    lines = [f"{len(new)} new since the last report, {len(people)} people in total.", ""]
     if failed:
         lines += [f"WARNING: {failed} sign-up request{'s' if failed != 1 else ''} failed on the server in the last 24 hours",
                   "(the visitor saw an error; addresses are not logged). Check: journalctl -u foretec-waitlist --since -1d", ""]
@@ -72,7 +78,7 @@ def main(argv: list[str]) -> int:
     if rows:
         lines += ["All sign-ups by role:"] + [f"  {ROLE.get(k, k):<12}  {v}" for k, v in roles.most_common()] + [""]
     lines += ["Full list on the server:  ssh transparency 'cat /var/lib/foretec-waitlist/waitlist.jsonl'",
-              "Page: https://energybench.foretec.co/compete.html"]
+              "Pages: https://energybench.foretec.co/compete.html and https://foretec.be (partner bids)"]
     body = "\n".join(lines)
     if "--dry" in argv:
         print(f"Subject: {subject}\n\n{body}")

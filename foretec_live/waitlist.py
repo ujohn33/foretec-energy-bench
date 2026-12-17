@@ -5,11 +5,12 @@ Standard library only, so it runs on the system Python with nothing imported fro
 state directory writable (scripts/systemd/foretec-waitlist.service).
 
   accepted   email (checked, lower-cased, at most 254 characters), role (one of ROLES), consent (must be true),
-             org (the organisation, optional: compete.html asks sponsors for it, foretec.be's form has none; at most 120
+             org (the organisation, optional: compete.html and foretec.be's partner bid form send it; at most 120
              printable characters, kept for sponsors only), message (optional free text, at most 1000 characters,
              control characters other than line breaks removed)
   stored     {"t": UTC time, "email", "role", "org" (sponsors), "message" (if given)}, one line each, in $STATE_DIRECTORY/waitlist.jsonl; an email already on
-             the list is acknowledged and not stored twice
+             the list is acknowledged and not stored twice, unless it comes with a message (a partner bid, a question),
+             which is stored as a new line so it reaches the report
   refused    a filled-in honeypot field (silently accepted, not stored), more than PER_IP_HOUR requests an hour from one
              address, more than PER_DAY new entries a day in total
 Reading the list (as root):  cat /var/lib/foretec-waitlist/waitlist.jsonl
@@ -81,7 +82,7 @@ def add(data: dict) -> tuple[int, str]:
         today = datetime.now(timezone.utc).date().isoformat()
         if _day["date"] != today:
             _day.update(date=today, n=0)
-        if _known(email):
+        if _known(email) and not message:
             return 200, "ok"
         if _day["n"] >= PER_DAY:
             return 429, "Too many sign-ups today, please try again tomorrow."
