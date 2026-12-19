@@ -34,7 +34,7 @@ html,body{margin:0}
 h1{margin:0; font-style:italic; font-weight:700; font-size:52px; line-height:1.1; letter-spacing:-.01em}
 .url{font-family:"Courier New",monospace; font-size:20px; letter-spacing:.02em; color:var(--muted)}
 .grid{flex:none; width:680px; display:grid; grid-template-columns:1fr 1fr; gap:34px 40px; align-content:center}
-.lab{display:inline-block; font-family:"Courier New",monospace; font-weight:700; font-size:16px; letter-spacing:.08em; color:var(--ink-2); text-transform:uppercase; margin-bottom:10px}
+.lab{display:inline-block; font-family:"Courier New",monospace; font-weight:700; font-size:19px; letter-spacing:.08em; color:var(--ink-2); text-transform:uppercase; margin-bottom:10px}
 .cell svg{display:block; width:100%}
 </style>
 <div id="card">
@@ -58,7 +58,6 @@ def chart(ser: dict, model: str) -> str:
     pts = lambda seq: " ".join(f"{W * i / (len(act) - 1):.1f},{y(v):.1f}" for i, v in seq)
     line = lambda vals, col, w: f'<polyline points="{pts(enumerate(vals))}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
     return (f'<svg viewBox="0 0 {W} {H}" aria-hidden="true">'
-            f'<line x1="0" x2="{W}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="#3F6C8B" stroke-opacity=".5"/>'
             f'<polygon points="{pts([*enumerate(hi), *reversed([*enumerate(lo)])])}" fill="#3987E5" fill-opacity=".22"/>'
             + line(p, "#3987E5", 3) + line(act, "#0B1F3A", 3) + "</svg>")
 
