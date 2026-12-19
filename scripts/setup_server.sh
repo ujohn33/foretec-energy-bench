@@ -99,6 +99,9 @@ if [ $WEB -eq 1 ]; then
     TARGET=${SERVE%%,*}
     echo "== web (Caddy, https://$TARGET${REDIR:+; ${REDIR[*]} redirect there}; plain http on the server IP too)"
     {
+      # no HTTP/3: Caddy 2.6's QUIC shares no version with current Chrome, and browsers that had cached the h3
+      # Alt-Svc hung on the site instead of falling back (seen 2026-12-19); HTTP/2 serves this site just as well
+      printf '{\n  servers {\n    protocols h1 h2\n  }\n}\n\n'
       printf '%s {\n  root * %s/site\n  encode gzip\n%s%s%s  file_server {\n    hide .*\n  }\n}\n' "${SERVE//,/, }" "$APP" "$HEADERS" "$WAITLIST" "$FRESH"
       # http:// listed too, so plain HTTP is one 301 to the target, not Caddy's own 308 to https first
       # (Search Console's change of address needs a single 301 from the old homepage)
