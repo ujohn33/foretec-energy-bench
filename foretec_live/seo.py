@@ -486,9 +486,18 @@ def _model_body(i: dict, r, st: pd.DataFrame, targets: dict, per: pd.DataFrame, 
 <p class="mp-links"><a href="../../?z=all&amp;t=all&amp;r=all&amp;c=all&amp;e=0&amp;a=mean&amp;m={e(m)}">On the leaderboard</a><a href="../../explorer.html">Forecast Explorer</a><a href="{REPO}/tree/main/models/{e(m)}" rel="noopener">Configuration</a></p></aside>
 </div>
 {f'<nav class="mp-near" aria-label="Nearby models">{near}</nav>' if near else ''}"""
-    first = re.split(r"(?<=[.])\s", i["description"], maxsplit=1)[0][:150]
     lead = f"#{int(r['rank'])} of {field} on EnergyBench" if ranked else "On EnergyBench"
-    return body, f"{_label(m)}: {lead}, Rel. MAE {rel:.3f} on live day-ahead energy forecasts. {first}"
+    desc = f"{_label(m)}: {lead}, Rel. MAE {rel:.3f} on live day-ahead energy forecasts."
+    # meta descriptions stay within 160 characters (what search results show; Bing flags longer ones): the
+    # description's first sentence if it fits, else cut at a word boundary with an ellipsis, else nothing
+    first, room = re.split(r"(?<=[.])\s", i["description"], maxsplit=1)[0], 160 - len(desc) - 1
+    if len(first) > room:
+        cut = first[:room - 1].rsplit(" ", 1)[0].split(" ")
+        while cut and (cut[-1].lower().strip(",;:(") in {"a", "an", "the", "of", "and", "or", "with", "on", "for", "to", "in", "by", "at", "from"}
+                       or cut[-1].endswith(":")):
+            cut.pop()   # no dangling "a…", "the…" or "weights):…"
+        first = " ".join(cut).rstrip(" ,;:(") + "…" if room >= 30 and cut else ""
+    return body, f"{desc} {first}".strip()
 
 
 def _models_index(st: pd.DataFrame, cfg, info: dict, field: int) -> str:
