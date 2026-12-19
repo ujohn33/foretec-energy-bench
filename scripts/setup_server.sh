@@ -61,7 +61,15 @@ fi
 #   systemctl enable --now foretec-forecast.timer foretec-score.timer foretec-catchup.timer foretec-provisional.timer foretec-pretrain.timer foretec-relegate.timer
 
 if [ $WEB -eq 1 ]; then
-  apt-get install -y -qq caddy >/dev/null
+  # Caddy from its own apt repository: the distribution's 2.6.2 had an HTTP/3 that current Chrome cannot use,
+  # and browsers that had cached the h3 Alt-Svc hung on the site (2026-12-19); 2.11 serves HTTP/3 fine
+  if [ ! -f /etc/apt/sources.list.d/caddy-stable.list ]; then
+    curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+    curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list
+    chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg /etc/apt/sources.list.d/caddy-stable.list
+    apt-get update -qq
+  fi
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o Dpkg::Options::=--force-confold caddy >/dev/null
   # pages and data revalidate on every load (app.js/style.css are cache-busted by name, vendor/ never changes)
   # data files (downloads, the pages' JSON, leaderboard.csv, llms.txt) are fetched and rendered but never listed in search
   FRESH=$(printf '  @datafile path *.json *.csv *.gz *.txt *.parquet\n  header @datafile X-Robots-Tag "noindex"\n  @fresh path / *.html /data/*\n  header @fresh Cache-Control "no-cache"\n')
@@ -99,9 +107,6 @@ if [ $WEB -eq 1 ]; then
     TARGET=${SERVE%%,*}
     echo "== web (Caddy, https://$TARGET${REDIR:+; ${REDIR[*]} redirect there}; plain http on the server IP too)"
     {
-      # no HTTP/3: Caddy 2.6's QUIC shares no version with current Chrome, and browsers that had cached the h3
-      # Alt-Svc hung on the site instead of falling back (seen 2026-12-19); HTTP/2 serves this site just as well
-      printf '{\n  servers {\n    protocols h1 h2\n  }\n}\n\n'
       printf '%s {\n  root * %s/site\n  encode gzip\n%s%s%s  file_server {\n    hide .*\n  }\n}\n' "${SERVE//,/, }" "$APP" "$HEADERS" "$WAITLIST" "$FRESH"
       # http:// listed too, so plain HTTP is one 301 to the target, not Caddy's own 308 to https first
       # (Search Console's change of address needs a single 301 from the old homepage)
