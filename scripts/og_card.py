@@ -32,7 +32,7 @@ html,body{margin:0}
 .product{font-size:38px; font-weight:900; letter-spacing:-.04em; padding-right:.06em}
 .product em{font-style:inherit; color:var(--bench-blue)}
 h1{margin:0; font-style:italic; font-weight:700; font-size:52px; line-height:1.1; letter-spacing:-.01em}
-.url{font-family:"Courier New",monospace; font-size:20px; letter-spacing:.02em; color:var(--muted)}
+.url{font-family:"Courier New",monospace; font-weight:700; font-size:28px; letter-spacing:.02em; color:var(--ink-2)}
 .grid{flex:none; width:680px; display:grid; grid-template-columns:1fr 1fr; gap:34px 40px; align-content:center}
 .lab{display:inline-block; font-family:"Courier New",monospace; font-weight:700; font-size:19px; letter-spacing:.08em; color:var(--ink-2); text-transform:uppercase; margin-bottom:10px}
 .cell svg{display:block; width:100%}
