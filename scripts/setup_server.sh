@@ -100,7 +100,9 @@ if [ $WEB -eq 1 ]; then
     echo "== web (Caddy, https://$TARGET${REDIR:+; ${REDIR[*]} redirect there}; plain http on the server IP too)"
     {
       printf '%s {\n  root * %s/site\n  encode gzip\n%s%s%s  file_server {\n    hide .*\n  }\n}\n' "${SERVE//,/, }" "$APP" "$HEADERS" "$WAITLIST" "$FRESH"
-      for h in "${REDIR[@]}"; do printf '\n%s {\n  redir https://%s{uri} permanent\n}\n' "$h" "$TARGET"; done
+      # http:// listed too, so plain HTTP is one 301 to the target, not Caddy's own 308 to https first
+      # (Search Console's change of address needs a single 301 from the old homepage)
+      for h in "${REDIR[@]}"; do printf '\n%s, http://%s {\n  redir https://%s{uri} permanent\n}\n' "$h" "$h" "$TARGET"; done
       if [ -n "$IP" ]; then printf '\nhttp://%s {\n  redir https://%s{uri} permanent\n}\n' "$IP" "$TARGET"; fi
     } > /etc/caddy/Caddyfile
   else
