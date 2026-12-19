@@ -11,53 +11,43 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ISSUE, SERIES, MODEL = "2026-10-29", "DE_solar", "t0_gamma_cov"
-LABEL = "Solar power in Germany"
-W, H, TOP = 470, 190, 10
+LABEL = "Solar, Germany"
+W, H, TOP = 500, 300, 10
 
 PAGE = """<!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Inter:ital,wght@0,700;1,700;1,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Inter:ital,wght@1,700;1,900&display=swap">
 <style>
 html,body{margin:0}
 /* tokens from the EnergyLeague and EnergyBench design system (light theme, EnergyBench web ground) */
 #card{--ground:#E6F0F2; --ink:#0B1F3A; --ink-2:#3F6C8B; --muted:#566B82; --rule:#C9D4E2; --bench-blue:#3F6C8B; --signal-blue:#3987E5;
-  position:relative; width:1200px; height:630px; box-sizing:border-box; padding:48px 64px 0; background:var(--ground); color:var(--ink);
-  font-family:"Source Sans 3",Arial,sans-serif; overflow:hidden; display:flex; flex-direction:column}
+  width:1200px; height:630px; box-sizing:border-box; padding:64px 72px; background:var(--ground); color:var(--ink);
+  font-family:"Source Sans 3",Arial,sans-serif; overflow:hidden; display:flex; gap:64px}
+.left{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between}
 .lockup{display:flex; align-items:center; gap:12px; font-family:Inter,Arial,sans-serif; font-style:italic; line-height:1}
 .mark{width:44px; height:44px; flex:none; fill:var(--ink)}
 .mark .lead{fill:var(--bench-blue)}
 .product{font-size:38px; font-weight:900; letter-spacing:-.04em; color:var(--ink); padding-right:.06em}
 .product em{font-style:inherit; color:var(--bench-blue)}
-.body{flex:1; display:flex; align-items:center; justify-content:space-between; gap:64px; padding:20px 0 4px}
-.left{flex:1; min-width:0}
-h1{margin:0; font-family:Inter,Arial,sans-serif; font-style:italic; font-weight:700; font-size:52px; line-height:1.12; letter-spacing:-.01em; text-wrap:balance}
-p{margin:20px 0 0; font-size:25px; line-height:1.35; color:var(--ink-2); max-width:540px}
-.panel{flex:none; width:470px}
+h1{margin:0; font-family:Inter,Arial,sans-serif; font-style:italic; font-weight:700; font-size:58px; line-height:1.1; letter-spacing:-.01em}
+.url{font-family:"Courier New",monospace; font-size:20px; letter-spacing:.02em; color:var(--muted)}
+.panel{flex:none; width:500px; display:flex; flex-direction:column; justify-content:center}
 .panel svg{display:block; width:100%}
-.cap{font-family:Inter,Arial,sans-serif; font-size:20px; font-weight:700; margin-bottom:10px}
-.key{display:flex; gap:24px; margin-top:10px; font-size:18px; color:var(--ink-2)}
+.cap{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; font-size:19px; color:var(--ink-2)}
+.cap b{font-weight:600; color:var(--ink)}
+.key{display:flex; gap:20px}
 .key span{display:inline-flex; align-items:center; gap:8px}
-.key i{width:22px; height:0; border-top:3px solid}
-.key .b{width:18px; height:12px; border:0; background:rgba(57,135,229,.18)}
-.foot{display:flex; justify-content:space-between; align-items:baseline; padding:14px 0 18px; font-size:19px; color:var(--ink-2)}
-.foot .s{font-style:normal; margin:0 .55em; color:var(--rule)}
-.foot .url{font-family:"Courier New",monospace; font-size:19px; letter-spacing:.02em; color:var(--muted)}
-.ridges{display:block; margin:0 -64px; flex:none}
+.key i{width:20px; height:0; border-top:3px solid}
 </style>
 <div id="card">
-  <div class="lockup"><svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><g transform="skewX(-12) translate(10 0)"><rect class="lead" x="4" y="9" width="38" height="8" rx="2"/><rect x="4" y="22" width="28" height="8" rx="2"/><rect x="4" y="35" width="18" height="8" rx="2"/></g></svg><span class="product">Energy<em>Bench</em></span></div>
-  <div class="body">
-    <div class="left">
-      <h1>The live <span style="white-space:nowrap">day-ahead</span> forecasting benchmark</h1>
-      <p>Every model commits before the 12:00 market deadline, then is scored on what actually happened.</p>
-    </div>
-    <div class="panel">
-      <div class="cap">__LABEL__</div>
-      __SVG__
-      <div class="key"><span><i style="border-color:#0B1F3A"></i>Actual</span><span><i style="border-color:#3987E5"></i>Forecast</span><span><i class="b"></i>Forecast range</span></div>
-    </div>
+  <div class="left">
+    <div class="lockup"><svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><g transform="skewX(-12) translate(10 0)"><rect class="lead" x="4" y="9" width="38" height="8" rx="2"/><rect x="4" y="22" width="28" height="8" rx="2"/><rect x="4" y="35" width="18" height="8" rx="2"/></g></svg><span class="product">Energy<em>Bench</em></span></div>
+    <h1>The live <span style="white-space:nowrap">day-ahead</span> forecasting benchmark</h1>
+    <span class="url">energybench.live</span>
   </div>
-  <div class="foot"><span>Price<i class="s">/</i>Wind<i class="s">/</i>Solar<i class="s">/</i>Load</span><span>BE<i class="s">/</i>NL<i class="s">/</i>FR<i class="s">/</i>DE-LU<i class="s">/</i>DK1<i class="s">/</i>DK2</span><span class="url">energybench.live</span></div>
-  <div class="ridges">__RIDGES__</div>
+  <div class="panel">
+    <div class="cap"><b>__LABEL__</b><span class="key"><span><i style="border-color:#0B1F3A"></i>Actual</span><span><i style="border-color:#3987E5"></i>Forecast</span></span></div>
+    __SVG__
+  </div>
 </div>
 """
 
@@ -80,7 +70,7 @@ def chart(ser: dict, model: str) -> str:
 def main(out: str) -> None:
     from playwright.sync_api import sync_playwright
     day = json.loads((ROOT / "site" / "data" / "days" / f"{ISSUE}.json").read_text())
-    html = (PAGE.replace("__LABEL__", LABEL).replace("__RIDGES__", (ROOT / "scripts" / "og_ridges.svg").read_text())
+    html = (PAGE.replace("__LABEL__", LABEL)
             .replace("__SVG__", chart(day["series"][SERIES], MODEL)))
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=["--disable-dev-shm-usage"])
