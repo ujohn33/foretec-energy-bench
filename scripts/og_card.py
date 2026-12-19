@@ -33,16 +33,17 @@ html,body{margin:0}
 h1{margin:0; font-family:Inter,sans-serif; font-style:italic; font-weight:800; font-size:54px; line-height:1.08; letter-spacing:-.03em; text-wrap:balance}
 p{margin:18px 0 0; font-size:27px; line-height:1.3; color:#4E6578}
 .left{flex:1; min-width:0}
-.panel{flex:none; width:520px; box-sizing:border-box; padding:16px 20px 12px; background:#fff; border:1px solid #C6D9E0}
+.panel{flex:none; width:530px}
 .panel svg{display:block; width:100%}
-.cap{display:flex; justify-content:space-between; font-size:19px; color:#4E6578; margin-bottom:6px}
+.cap{display:flex; justify-content:space-between; font-size:19px; color:#7F95A6; margin-bottom:6px}
 .cap b{color:#0B1F3A; font-weight:600}
-.key{display:flex; gap:22px; margin-top:6px; font-size:19px; color:#4E6578}
+.key{display:flex; gap:24px; margin-top:8px; font-size:18px; color:#7F95A6}
 .key span{display:inline-flex; align-items:center; gap:8px}
 .key i{width:22px; height:0; border-top:3px solid}
-.key .b{width:18px; height:12px; border:0; background:#DCE9EF}
-.foot{display:flex; justify-content:space-between; padding-top:16px; border-top:1px solid #C6D9E0; font-size:23px; font-weight:600; color:#4E6578}
-.foot b{font-weight:600; color:#3F6C8B}
+.key .b{width:18px; height:12px; border:0; background:#D5E4EC}
+.foot{display:flex; justify-content:space-between; padding-top:18px; border-top:1px solid #DCE9EF; font-size:19px; font-weight:400; letter-spacing:.02em; color:#7F95A6}
+.foot .s{font-style:normal; margin:0 .5em; color:#B9CBD5}
+.foot b{font-weight:600; letter-spacing:0; color:#3F6C8B}
 </style>
 <div id="card">
   <div class="head">
@@ -60,7 +61,7 @@ p{margin:18px 0 0; font-size:27px; line-height:1.3; color:#4E6578}
       <div class="key"><span><i style="border-color:#0B1F3A"></i>Actual</span><span><i style="border-color:#3F6C8B"></i>Forecast</span><span><i class="b"></i>Forecast range</span></div>
     </div>
   </div>
-  <div class="foot"><span>Price · Wind · Solar · Load</span><span>BE · NL · FR · DE-LU · DK1 · DK2</span><b>energybench.live</b></div>
+  <div class="foot"><span>Price<i class="s">/</i>Wind<i class="s">/</i>Solar<i class="s">/</i>Load</span><span>BE<i class="s">/</i>NL<i class="s">/</i>FR<i class="s">/</i>DE-LU<i class="s">/</i>DK1<i class="s">/</i>DK2</span><b>energybench.live</b></div>
 </div>
 """
 
@@ -73,9 +74,9 @@ def chart(ser: dict, model: str) -> str:
     line = lambda vals, col: f'<polyline points="{pts(enumerate(vals))}" fill="none" stroke="{col}" stroke-width="2.5" stroke-linejoin="round"/>'
     return (f'<svg viewBox="0 0 {W} {H + 26}" role="img" aria-label="Forecast against actual">'
             f'<line x1="0" x2="{W}" y1="{H}" y2="{H}" stroke="#C6D9E0"/>'
-            f'<polygon points="{pts([*enumerate(hi), *reversed([*enumerate(lo)])])}" fill="#DCE9EF"/>'
+            f'<polygon points="{pts([*enumerate(hi), *reversed([*enumerate(lo)])])}" fill="#D5E4EC"/>'
             + line(p, "#3F6C8B") + line(act, "#0B1F3A")
-            + "".join(f'<text x="{tx}" y="{H + 22}" text-anchor="{a}" font-size="17" fill="#4E6578">{t}</text>'
+            + "".join(f'<text x="{tx}" y="{H + 22}" text-anchor="{a}" font-size="16" fill="#7F95A6">{t}</text>'
                       for tx, a, t in [(0, "start", "00:00"), (W / 2, "middle", "12:00"), (W, "end", "24:00")])
             + "</svg>")
 
