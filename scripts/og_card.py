@@ -21,12 +21,13 @@ PAGE = """<!doctype html><meta charset="utf-8">
 html,body{margin:0}
 #card{width:1200px; height:630px; box-sizing:border-box; padding:46px 56px 34px; background:#F3F8FA; color:#0B1F3A; display:flex; flex-direction:column;
   font-family:"Source Sans 3",sans-serif; overflow:hidden}
-.head{display:flex; justify-content:space-between; align-items:flex-start}
-.lockup{display:flex; flex-direction:column; font-family:Inter,sans-serif; font-style:italic; line-height:1}
-.product{font-size:50px; font-weight:600; letter-spacing:-.032em; color:#3F6C8B}
-.by{margin-top:7px; padding-left:.12em; font-size:19px; font-weight:500; letter-spacing:-.01em; color:#4E6578}
-.by b{font-weight:900; letter-spacing:-.032em; color:#0B1F3A}
-.live{display:inline-flex; align-items:center; gap:9px; margin-top:6px; color:#D7263D; font-size:22px; font-weight:600}
+.head{display:flex; justify-content:space-between; align-items:center}
+.lockup{display:flex; align-items:center; gap:16px; font-family:Inter,sans-serif; font-style:italic; line-height:1}
+.mark{width:58px; height:58px; flex:none; fill:#0B1F3A}
+.mark .lead{fill:#3F6C8B}
+.product{font-size:52px; font-weight:900; letter-spacing:-.04em; color:#0B1F3A; padding-right:.06em}
+.product em{font-style:inherit; color:#3F6C8B}
+.live{display:inline-flex; align-items:center; gap:9px; color:#D7263D; font-size:22px; font-weight:600}
 .live i{width:12px; height:12px; border-radius:50%; background:#D7263D}
 .body{flex:1; display:flex; align-items:center; justify-content:space-between; gap:48px}
 h1{margin:0; font-family:Inter,sans-serif; font-style:italic; font-weight:800; font-size:54px; line-height:1.08; letter-spacing:-.03em; text-wrap:balance}
@@ -45,7 +46,7 @@ p{margin:18px 0 0; font-size:27px; line-height:1.3; color:#4E6578}
 </style>
 <div id="card">
   <div class="head">
-    <div class="lockup"><span class="product">EnergyBench</span><span class="by">by <b>Foretec</b></span></div>
+    <div class="lockup"><svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><g transform="skewX(-12) translate(10 0)"><rect class="lead" x="4" y="9" width="38" height="8" rx="2"/><rect x="4" y="22" width="28" height="8" rx="2"/><rect x="4" y="35" width="18" height="8" rx="2"/></g></svg><span class="product">Energy<em>Bench</em></span></div>
     <span class="live"><i></i>Live</span>
   </div>
   <div class="body">
