@@ -59,7 +59,7 @@ p{margin:18px 0 0; font-size:27px; line-height:1.3; color:#4E6578}
       <div class="key"><span><i style="border-color:#0B1F3A"></i>Actual</span><span><i style="border-color:#3F6C8B"></i>Forecast</span><span><i class="b"></i>Forecast range</span></div>
     </div>
   </div>
-  <div class="foot"><span>Price · Wind · Solar · Load</span><span>BE · NL · FR · DE-LU · DK1 · DK2</span><b>energybench.foretec.co</b></div>
+  <div class="foot"><span>Price · Wind · Solar · Load</span><span>BE · NL · FR · DE-LU · DK1 · DK2</span><b>energybench.live</b></div>
 </div>
 """
 

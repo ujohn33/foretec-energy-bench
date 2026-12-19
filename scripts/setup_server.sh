@@ -3,7 +3,7 @@
 #   sudo bash scripts/setup_server.sh            # core models only
 #   sudo bash scripts/setup_server.sh --foundation  # also the foundation-model envs (~5 GB, see install_model_envs.sh)
 #   sudo bash scripts/setup_server.sh --web      # also serve site/ with Caddy (plain HTTP on :80)
-#   sudo bash scripts/setup_server.sh --domain=energybench.foretec.co --alias=transparency.foretec.co
+#   sudo bash scripts/setup_server.sh --domain=energybench.live --alias=www.energybench.live,energybench.foretec.co,transparency.foretec.co,foretec.co,www.foretec.co
 #       HTTPS on that domain, the aliases redirect to it; both remembered for later runs
 # Safe to re-run: it updates the code and venv in place and keeps data/ and results/.
 set -euo pipefail

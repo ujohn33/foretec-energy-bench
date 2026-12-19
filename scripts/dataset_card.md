@@ -44,8 +44,8 @@ An open, live benchmark for day-ahead electricity forecasting. Every day at 11:3
 SDAC day-ahead auction gate, every model forecasts each quarter-hour of the next delivery day for **price, wind,
 solar and load** in **{zones}**, and is scored against the grid operators' published actuals.
 
-- **Live leaderboard:** https://energybench.foretec.co
-- **Methodology:** https://energybench.foretec.co/methodology.html
+- **Live leaderboard:** https://energybench.live
+- **Methodology:** https://energybench.live/methodology.html
 - **Code:** https://github.com/ujohn33/foretec-energy-bench
 - **DOI:** [10.57967/hf/11052](https://doi.org/10.57967/hf/11052)
 
@@ -102,6 +102,6 @@ licences (for example Tabby, CC BY-NC 4.0); check them before reusing those mode
   year         = {{2026}},
   doi          = {{10.57967/hf/11052}},
   publisher    = {{Hugging Face}},
-  howpublished = {{\url{{https://energybench.foretec.co}}}}
+  howpublished = {{\url{{https://energybench.live}}}}
 }}
 ```

@@ -78,7 +78,7 @@ def main(argv: list[str]) -> int:
     if rows:
         lines += ["All sign-ups by role:"] + [f"  {ROLE.get(k, k):<12}  {v}" for k, v in roles.most_common()] + [""]
     lines += ["Full list on the server:  ssh transparency 'cat /var/lib/foretec-waitlist/waitlist.jsonl'",
-              "Pages: https://energybench.foretec.co/compete.html and https://foretec.be (partner bids)"]
+              "Pages: https://energybench.live/compete.html and https://foretec.be (partner bids)"]
     body = "\n".join(lines)
     if "--dry" in argv:
         print(f"Subject: {subject}\n\n{body}")

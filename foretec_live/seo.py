@@ -28,7 +28,7 @@ import pandas as pd
 
 log = logging.getLogger(__name__)
 
-SITE_URL = "https://energybench.foretec.co"
+SITE_URL = "https://energybench.live"
 LICENSE = ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
 REPO = "https://github.com/ujohn33/foretec-energy-bench"
 HF_DATASET = "https://huggingface.co/datasets/ujohn33/foretec-energy-bench"

@@ -658,7 +658,7 @@
         ? `<tr class="gap"><td colspan="4">…</td></tr>`
         : `<tr class="${r[0].model === m ? "hl" : ""}"><td class="pos"><span class="${r[1] <= 3 ? "m" + r[1] : ""}">${r[1]}</span></td><td class="model"><i style="background:${color(r[0].model)}"></i>${esc(dn(r[0].model))}</td>
             <td class="elo"><em><span style="width:${w(r[0].score)}%;background:${color(r[0].model)}"></span></em><b>${fmt(r[0].score, 0)}</b></td><td class="r">${fmt(r[0].rel, 3)}</td></tr>`).join("")}</tbody></table>
-      <div class="sc-foot"><span>energybench.foretec.co</span><span>${n} models · updated ${esc(up)}</span></div></div>`;
+      <div class="sc-foot"><span>energybench.live</span><span>${n} models · updated ${esc(up)}</span></div></div>`;
     el.hidden = false;
   }
   // the share dialog, the same on every page: a model to highlight, the image, the link, LinkedIn, X and Bluesky
@@ -794,7 +794,7 @@
         <span class="sc-tag"><i></i>Live day-ahead forecasting benchmark</span></div>
       <h1 class="sc-title sc-title-x">${head}</h1><p class="sc-sub">${sub}</p>
       <div class="sc-chart"><canvas id="c-card"></canvas></div>
-      <div class="sc-foot"><span>energybench.foretec.co</span><span>${esc(S.x.zone)} ${esc(S.x.target)} · issued ${esc(S.x.day)} 11:30</span></div></div>`;
+      <div class="sc-foot"><span>energybench.live</span><span>${esc(S.x.zone)} ${esc(S.x.target)} · issued ${esc(S.x.day)} 11:30</span></div></div>`;
     el.hidden = false;
     const t0 = new Date(day.t0), tf = new Intl.DateTimeFormat("en-GB", { timeZone: D.config.timezone, hour: "2-digit", minute: "2-digit" });
     const labels = Array.from({ length: day.n }, (_, i) => tf.format(new Date(t0.getTime() + i * 900e3)));

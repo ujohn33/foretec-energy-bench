@@ -23,7 +23,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode
 
 HOST, PORT = "127.0.0.1", int(os.environ.get("SHARE_PORT", "8092"))
-SITE = os.environ.get("SHARE_SITE", "https://energybench.foretec.co")
+SITE = os.environ.get("SHARE_SITE", "https://energybench.live")
 SUMMARY = Path(os.environ.get("SHARE_SUMMARY", "/srv/foretec/foretec-live/site/data/summary.json"))
 CACHE = Path(os.environ.get("STATE_DIRECTORY", "/var/lib/foretec-share"))
 DISPLAY = {"tso_cutoff": "TSO_cutoff", "tso_final": "TSO_final", "chronos3": "chronos3_small", "chronos3_cov": "chronos3_small_cov"}   # as the site shows them (app.js DISPLAY)

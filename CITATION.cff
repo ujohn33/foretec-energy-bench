@@ -7,7 +7,7 @@ authors:
     given-names: Evgenii
     affiliation: "Foretec; Vrije Universiteit Brussel"
     email: evgeny@foretec.be
-url: "https://energybench.foretec.co"
+url: "https://energybench.live"
 repository-code: "https://github.com/ujohn33/foretec-energy-bench"
 identifiers:
   - type: doi

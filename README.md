@@ -2,7 +2,7 @@
 
 [![Dataset DOI](https://img.shields.io/badge/dataset%20DOI-10.57967%2Fhf%2F11052-blue)](https://doi.org/10.57967/hf/11052)
 
-**Live site: [energybench.foretec.co](https://energybench.foretec.co)** · [Leaderboard](https://energybench.foretec.co/) · [Forecast Explorer](https://energybench.foretec.co/explorer.html) · [Forecast Value](https://energybench.foretec.co/value.html) · [Methodology](https://energybench.foretec.co/methodology.html) · Data: [standings (CSV)](https://energybench.foretec.co/leaderboard.csv), [all scores (JSON)](https://energybench.foretec.co/data/summary.json), [overview for AI agents (llms.txt)](https://energybench.foretec.co/llms.txt), [full dataset on Hugging Face](https://huggingface.co/datasets/ujohn33/foretec-energy-bench)
+**Live site: [energybench.live](https://energybench.live)** · [Leaderboard](https://energybench.live/) · [Forecast Explorer](https://energybench.live/explorer.html) · [Forecast Value](https://energybench.live/value.html) · [Methodology](https://energybench.live/methodology.html) · Data: [standings (CSV)](https://energybench.live/leaderboard.csv), [all scores (JSON)](https://energybench.live/data/summary.json), [overview for AI agents (llms.txt)](https://energybench.live/llms.txt), [full dataset on Hugging Face](https://huggingface.co/datasets/ujohn33/foretec-energy-bench)
 
 The live benchmark for energy forecasts: an open, daily benchmark of forecasting models on European power markets, built on [sktime](https://www.sktime.net) 1.2. (The Python package and command keep their working names, `foretec_live` and `foretec-live`.)
 
@@ -159,10 +159,10 @@ To deploy changes, pull on the server and re-run the script; it keeps `data/` an
 cd /root/foretec-live && git pull && sudo bash scripts/setup_server.sh --web   # add --foundation when model envs change
 ```
 
-The first time, pass the domain for HTTPS and any extra names that should redirect to it (`--domain=energybench.foretec.co --alias=transparency.foretec.co`); both are remembered, so later `--web` runs keep HTTPS and the plain-IP address redirects too. A name is only configured once its DNS points at this server, so add the DNS record first and re-run `--web` afterwards; until the main domain resolves, the site is served on the aliases that do.
+The first time, pass the domain for HTTPS and any extra names that should redirect to it (`--domain=energybench.live --alias=www.energybench.live,energybench.foretec.co,transparency.foretec.co,foretec.co,www.foretec.co`); both are remembered, so later `--web` runs keep HTTPS and the plain-IP address redirects too. A name is only configured once its DNS points at this server, so add the DNS record first and re-run `--web` afterwards; until the main domain resolves, the site is served on the aliases that do.
 
 ```bash
-sudo bash scripts/setup_server.sh --domain=energybench.foretec.co --alias=transparency.foretec.co
+sudo bash scripts/setup_server.sh --domain=energybench.live --alias=www.energybench.live,energybench.foretec.co,transparency.foretec.co,foretec.co,www.foretec.co
 ```
 
 API keys (`ENTSOE_TOKEN`, `OPENMETEOKEY`, `NED_NL_KEY`, `RTE_DATA_KEY`) live in `/root/.env` on the server, never in the repo.
