@@ -110,8 +110,10 @@ if [ $WEB -eq 1 ]; then
       printf '%s {\n  root * %s/site\n  encode gzip\n%s%s%s  file_server {\n    hide .*\n  }\n}\n' "${SERVE//,/, }" "$APP" "$HEADERS" "$WAITLIST" "$FRESH"
       # http:// listed too, so plain HTTP is one 301 to the target, not Caddy's own 308 to https first
       # (Search Console's change of address needs a single 301 from the old homepage)
-      for h in "${REDIR[@]}"; do printf '\n%s, http://%s {\n  redir https://%s{uri} permanent\n}\n' "$h" "$h" "$TARGET"; done
-      if [ -n "$IP" ]; then printf '\nhttp://%s {\n  redir https://%s{uri} permanent\n}\n' "$IP" "$TARGET"; fi
+      # /index.html goes straight to the homepage: following the target's own /index.html -> / would be two hops
+      MOVE='  route {\n    @index path /index.html\n    redir @index https://%s/{?query} permanent\n    redir https://%s{uri} permanent\n  }\n'
+      for h in "${REDIR[@]}"; do printf "\n%s, http://%s {\n$MOVE}\n" "$h" "$h" "$TARGET" "$TARGET"; done
+      if [ -n "$IP" ]; then printf "\nhttp://%s {\n$MOVE}\n" "$IP" "$TARGET" "$TARGET"; fi
     } > /etc/caddy/Caddyfile
   else
     echo "== web (Caddy on :80, no domain: pass --domain=example.org for HTTPS)"
