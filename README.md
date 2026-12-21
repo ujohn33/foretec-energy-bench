@@ -111,6 +111,7 @@ write_output(req, results)
 Add the env to `scripts/install_model_envs.sh`. The foundation models in this repo (Chronos-2, Chronos-Bolt, TimesFM 2.5 and 3, Moirai 2, TiRex, Toto, Sundial, TTM r2) all use this route.
 
 - **Environment:** the script sees the basics (`PATH`, `HOME`, locale, `HF_HOME`), never the server's API keys unless `secrets:` names them. Say in the PR why it needs each one.
+- **Retiring:** set `enabled: false` and a one-line `retired:` reason in `model.yaml`, then run `python scripts/retired_models.py` to update [models/RETIRED.md](models/RETIRED.md). The model page keeps its results with the reason.
 - **Dependencies:** a model whose soft dependencies or env are not installed is skipped and logged, not failed.
 - **Quantiles:** models that return quantiles (`predict_quantiles`, or the subprocess `quantiles` array) are also scored on pinball loss.
 - **Covariates:** add `inputs: [history, nwp, load_forecast, fuel, calendar]` to `model.yaml` and the request gets a `covariates` parquet frozen at the cut-off (see below and `models/_shared/fl_cov.py`).

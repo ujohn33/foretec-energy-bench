@@ -1004,3 +1004,13 @@ def test_model_env_keeps_keys_from_external_models(cfg, monkeypatch):
     gated = model_env(SimpleNamespace(raw={"env": "timeh2o", "secrets": ["HF_TOKEN"]}), cfg)
     assert gated["HF_TOKEN"] == "y" and "ENTSOE_TOKEN" not in gated
     assert model_env(SimpleNamespace(raw={"env": "_self"}), cfg)["ENTSOE_TOKEN"] == "x"
+
+
+def test_retired_models_list_is_current():
+    """models/RETIRED.md lists every retired model; regenerate it with scripts/retired_models.py."""
+    import importlib.util
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("retired_models", root / "scripts" / "retired_models.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert (root / "models" / "RETIRED.md").read_text() == mod.render(root / "models"), "run scripts/retired_models.py"

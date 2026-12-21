@@ -5,3 +5,5 @@ runner: subprocess
 env: ttm
 script: forecaster.py
 family: ttm
+enabled: false
+retired: "21 Dec 2026: last of all foundation models in the live run over the 30 days to 20 Dec (mean pooled Rel. MAE 0.726; 0.704 against Chronos-3's 0.534 on the 14 days both ran). Results up to 21 Dec stay public."

@@ -6,3 +6,5 @@ inputs: [history]
 runner: subprocess
 env: tabby
 script: forecaster.py
+enabled: false
+retired: "21 Dec 2026: the pretrained backbone of Tabby without its post-trained prompt, run as an ablation; it tied Tabby in the live run over the 30 days to 20 Dec (mean pooled Rel. MAE 0.587 against 0.584 on the same races), so the question it answered is settled. Results up to 21 Dec stay public."

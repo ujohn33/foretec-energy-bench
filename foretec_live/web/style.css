@@ -814,3 +814,5 @@ a.mlink{color:inherit; text-decoration:none} a.mlink:hover{text-decoration:under
 .league-lockup svg .win{fill:var(--green)}
 .league-lockup span{font-family:Inter,system-ui,sans-serif; font-weight:900; font-style:italic; font-size:2rem; letter-spacing:-.04em; color:var(--ink)}
 .league-lockup em{font-style:inherit; color:var(--green)}
+.mp-retired{margin:.8rem 0 0; padding:.6rem .8rem; border-left:3px solid var(--muted); background:color-mix(in srgb, var(--muted) 10%, transparent); font-size:.9rem; color:var(--ink2)}
+.mp-retired-list{list-style:none; padding:0; margin:.4rem 0 0} .mp-retired-list li{margin:0 0 .7rem} .mp-retired-list small{color:var(--muted)}

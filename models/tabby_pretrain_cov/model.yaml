@@ -6,3 +6,5 @@ inputs: [history, nwp, load_forecast, fuel]
 runner: subprocess
 env: tabby
 script: forecaster.py
+enabled: false
+retired: "21 Dec 2026: the weakest foundation model with covariates in the live run over the 30 days to 20 Dec (mean pooled Rel. MAE 0.443, behind the lgbm_cov baseline at 0.440). Results up to 21 Dec stay public."

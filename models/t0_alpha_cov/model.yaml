@@ -6,3 +6,5 @@ inputs: [history, nwp, load_forecast, fuel]
 runner: subprocess
 env: tfc
 script: forecaster.py
+enabled: false
+retired: "21 Dec 2026: superseded by t0-gamma with covariates (t0_gamma_cov), which beat it in the live run over the 30 days to 20 Dec (mean pooled Rel. MAE 0.347 against 0.417 on the same races). Results up to 21 Dec stay public."

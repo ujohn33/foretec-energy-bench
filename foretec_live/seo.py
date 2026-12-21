@@ -456,7 +456,10 @@ def _model_body(i: dict, r, st: pd.DataFrame, targets: dict, per: pd.DataFrame, 
     if facts.get("source"):
         host = re.sub(r"^https?://(www\.)?", "", facts["source"]).split("/")[0]
         box.append(("Source", f'<a href="{e(facts["source"])}" rel="noopener">{e(host)}</a>'))
-    box += [("Live since", e(_when(r["first_day"]))), ("Series", str(r["series"]))]
+    if i["retired"]:
+        box += [("Live", f'{e(_when(r["first_day"]))} – {e(_when(r["last_day"]))}'), ("Series", str(r["series"]))]
+    else:
+        box += [("Live since", e(_when(r["first_day"]))), ("Series", str(r["series"]))]
     if i["members"]:
         box.append(("Members", ", ".join(_link(x) for x in i["members"])))
     kin = [x for x in i["kin"] if x != m][:6]
@@ -470,12 +473,14 @@ def _model_body(i: dict, r, st: pd.DataFrame, targets: dict, per: pd.DataFrame, 
     at = order.index[order["model"] == m]
     near = order.iloc[max(at[0] - 1, 0):at[0] + 2] if len(at) else order.head(0)
     near = "".join(f'<a href="../{e(x["model"])}/"><b>#{int(x["rank"])}</b> {e(DISPLAY.get(x["model"], x["model"]))}</a>' for _, x in near.iterrows() if x["model"] != m)
+    retired_note = (f'<p class="mp-retired"><b>Retired.</b> {e(i["retired"])} Its last live forecast was issued on {e(_when(r["last_day"]))}; '
+                    'its results stay on the leaderboard for the days it ran.</p>\n') if i["retired"] else ""
     body = f"""<div class="mp-top">
 <div class="mp-main">
 <p class="mp-tag">{e(tag)}</p>
 <h1>{e(_label(m))}</h1>
 <p class="mp-id">{e(DISPLAY.get(m, m))}</p>
-<div class="mp-big">{big}</div>
+{retired_note}<div class="mp-big">{big}</div>
 <section><h2>Error over time</h2>{trend}<p class="mp-key">Seven-day running error against repeating last week, where 1 is no better than that.</p></section>
 <section><h2>In the field</h2><div class="mp-strips">{strips}</div>
 <p class="mp-key">Each dot is a ranked model, scored on the same days as this one; further left is better. The line marks repeating last week.</p></section>
@@ -510,7 +515,20 @@ def _models_index(st: pd.DataFrame, cfg, info: dict, field: int) -> str:
 <div class="mp-big"><div><b>{field}</b><span>ranked models</span></div><div><b>{len(cfg['targets'])}</b><span>targets</span></div><div><b>{len(cfg['zones'])}</b><span>bidding zones</span></div></div>
 <p class="mp-key">Bars show error against repeating last week: shorter is better.</p>
 <div class="mp-list">{"".join(row(x) for _, x in rows[rows["rank"].notna()].iterrows())}</div>
-<section><h2>Outside the ranking</h2><div class="mp-list">{"".join(row(x) for _, x in rows[rows["rank"].isna()].iterrows())}</div></section>"""
+<section><h2>Outside the ranking</h2><div class="mp-list">{"".join(row(x) for _, x in rows[rows["rank"].isna()].iterrows())}</div></section>
+{_retired_index(rows, info)}"""
+
+
+def _retired_index(rows: pd.DataFrame, info: dict) -> str:
+    """Retired models (enabled: false with a reason in model.yaml): when they last ran live and why they stopped.
+    Their results stay in the standings above for the days they ran."""
+    e = html.escape
+    ret = rows[rows["model"].map(lambda m: bool(info[m].get("retired")))].sort_values("last_day", ascending=False)
+    if ret.empty:
+        return ""
+    items = "".join(f'<li><a href="{e(x["model"])}/">{e(_label(x["model"]))}</a> <small>last live {e(_when(x["last_day"]))}</small>'
+                    f'<br><small>{e(info[x["model"]]["retired"])}</small></li>' for _, x in ret.iterrows())
+    return f'<section><h2>Retired models</h2><p class="mp-key">No longer run; their past results stay public.</p><ul class="mp-retired-list">{items}</ul></section>'
 
 
 def write_models(site: Path, s: pd.DataFrame, cfg, models: list[dict], unranked: set[str], st: pd.DataFrame, atomic_write) -> list[str]:
