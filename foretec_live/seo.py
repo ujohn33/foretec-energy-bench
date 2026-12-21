@@ -180,7 +180,7 @@ def _head(page: str, title: str, cfg, jsonld: list[dict] | None) -> str:
         f'<meta property="og:url" content="{SITE_URL}/{path}">',
         f'<meta property="og:image" content="{SITE_URL}/og-card.png?v=10">',
         '<meta property="og:image:width" content="2400">', '<meta property="og:image:height" content="1260">',
-        '<meta property="og:image:alt" content="EnergyBench by Foretec: the live day-ahead forecasting benchmark">',
+        '<meta property="og:image:alt" content="EnergyBench: the live day-ahead forecasting benchmark">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<link rel="license" href="{LICENSE[1]}">',
         '<link rel="alternate" type="text/markdown" href="llms.txt" title="Overview for AI agents">',
@@ -219,7 +219,7 @@ def _dataset(cfg, s: pd.DataFrame, generated: str) -> list[dict]:
 def _llms(st: pd.DataFrame, bt: pd.DataFrame, best: dict, s: pd.DataFrame, cfg, generated: str) -> str:
     live = s[s["phase"] == "live"]
     zones = ", ".join(v.get("label", z) for z, v in cfg["zones"].items())
-    lines = ["# EnergyBench by Foretec", "",
+    lines = ["# EnergyBench", "",
              "> An open, live benchmark for day-ahead electricity forecasting. Every day at "
              f"{cfg['issue_time']} ({cfg['timezone']}), before the {cfg.get('gate', '12:00')} day-ahead auction gate, every model "
              "forecasts each quarter-hour of the next delivery day for price, wind, solar and load in "
@@ -304,7 +304,7 @@ def _page(pre: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
 <meta name="theme-color" content="#0B1F3A" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="EnergyBench by Foretec">
+<meta property="og:site_name" content="EnergyBench">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
