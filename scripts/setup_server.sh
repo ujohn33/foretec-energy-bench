@@ -27,7 +27,9 @@ VENV=$BASE/venv
 
 echo "== packages"
 apt-get update -qq
-apt-get install -y -qq python3 python3-venv python3-pip rsync tzdata libgomp1 >/dev/null
+# g++: ci-proto (continuousintelligence >= 0.4) compiles its fused CPU kernel at first run and silently
+# falls back to a ~6x slower path without a C++ compiler
+apt-get install -y -qq python3 python3-venv python3-pip rsync tzdata libgomp1 g++ >/dev/null
 
 echo "== user and folders"
 id foretec >/dev/null 2>&1 || useradd --system --home-dir $BASE --create-home --shell /usr/sbin/nologin foretec
