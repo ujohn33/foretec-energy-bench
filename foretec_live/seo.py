@@ -192,7 +192,7 @@ def _head(page: str, title: str, cfg, jsonld: list[dict] | None) -> str:
 
 def _dataset(cfg, s: pd.DataFrame, generated: str) -> list[dict]:
     zones = [v.get("label", z) for z, v in cfg["zones"].items()]
-    org = {"@type": "Organization", "name": "Foretec", "url": "https://foretec.be/"}
+    org = {"@type": "Organization", "name": "Foretec"}
     return [
         {"@context": "https://schema.org", "@type": "WebSite", "name": "EnergyBench", "alternateName": ["Energy Bench", "Foretec Energy Bench"], "url": SITE_URL + "/", "publisher": org},
         {"@context": "https://schema.org", "@type": "Dataset",
