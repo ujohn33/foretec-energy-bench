@@ -31,7 +31,7 @@ declare -A PKGS=(
   # TimeH2O (H2O.ai): inference package Apache-2.0; weights gated (non-commercial licence), need HF_TOKEN in /root/.env
   [timeh2o]="h2ofm==0.43.1"
   # ci-proto (Continuous Intelligence): ci-proto licence (Apache-2.0 based; public attribution + one-time notification)
-  [ciproto]="continuousintelligence==0.1.1"
+  [ciproto]="continuousintelligence==0.4.1"
   # ChakraTS-OS-10M (YHat Labs): package Apache-2.0; weights non-commercial licence, accepted once with a
   # yhatlabs.com account (YHAT_MODELS_TOKEN in /root/.env); weights pinned in models/_shared/fl_chakrats.py
   [yhatmodels]="yhatmodels==0.1.1"
