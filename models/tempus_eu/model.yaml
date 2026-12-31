@@ -1,0 +1,11 @@
+name: tempus_eu
+author: Battex
+description: "Tempus EU (battex/Tempus-EU, December 2026, CC BY-NC-ND 4.0, gated weights): a trained ensemble of Chronos-3 small fine-tuned on public European power data and gradient-boosted trees, combined with weights fixed in each release. Reads the 28-day history, the NWP ensemble, the ENTSO-E load forecast (price only), fuel and the calendar. The live run only predicts."
+family: tempus
+inputs: [history, nwp, load_forecast, fuel, calendar]
+runner: subprocess
+env: tempus
+script: forecaster.py
+timeout: 900
+secrets: [HF_TOKEN]   # gated weights (battex/Tempus-EU)
+live: false   # until its backtest has run
