@@ -39,6 +39,8 @@ declare -A PKGS=(
   [tafsut]="tafsut==0.2.0"
   # Simons (Abel AI Lab): code Apache-2.0, weights OpenMDW-1.1; package 0.1.3 or later
   [simons]="simons-forecasting>=0.1.3"
+  # Tempus EU (Battex): weights and inference package gated on Hugging Face (HF_TOKEN), CC BY-NC-ND 4.0; pinned in models/tempus_eu/forecaster.py
+  [tempus]="chronos-forecasting==3.0.0|lightgbm==4.7.0|holidays==0.111"
   # classical statistical models through sktime's StatsForecast wrappers (statsforecast needs pandas 2,
   # the main venv has pandas 3); same sktime version as the main venv
   [stats]="sktime==1.2.0|statsforecast>=2.1.1|pyyaml|joblib"
